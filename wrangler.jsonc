@@ -1,0 +1,36 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "private-otel-gw",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-02-19",
+	"compatibility_flags": ["nodejs_compat"],
+
+	// Observability for THIS gateway Worker itself
+	"observability": {
+		"enabled": true,
+		"traces": {
+			"enabled": true,
+			"head_sampling_rate": 1,
+		},
+		"logs": {
+			"enabled": true,
+			"head_sampling_rate": 1,
+		},
+	},
+
+	// Workers VPC binding to reach the private OTel collector
+	// Replace <YOUR_SERVICE_ID> with the ID from: npx wrangler vpc service create ...
+	"vpc_services": [
+		{
+			"binding": "OTEL_COLLECTOR",
+			"service_id": "<YOUR_SERVICE_ID>",
+		},
+	],
+
+	// The private collector's origin (protocol://host:port)
+	// Example value: "http://127.0.0.1:4318"
+	"vars": {
+		"COLLECTOR_ORIGIN": "http://127.0.0.1:4318",
+		"OTEL_SHARED_SECRET": "changeme",
+	},
+}

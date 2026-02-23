@@ -1,0 +1,12 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "private-otel-gw",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-02-19",
+	"compatibility_flags": ["nodejs_compat"],
+
+	"vars": {
+		"COLLECTOR_ORIGIN": "http://127.0.0.1:4318",
+		"OTEL_SHARED_SECRET": "changeme"
+	}
+}
